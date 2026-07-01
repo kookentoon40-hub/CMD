@@ -1,0 +1,77 @@
+[0:06:06.522861099] [1864]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1+rpt20260609
+[0:06:06.581156280] [1870]  INFO RPI pipeline_base.cpp:1133 Using configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[0:06:06.639978169] [1870]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/vc4/imx708.json
+[0:06:06.654825967] [1870]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc/i2c0mux/i2c@1/imx708@1a' for pipeline handler rpi/vc4
+[0:06:06.654962903] [1870]  INFO RPI vc4.cpp:445 Registered camera /base/soc/i2c0mux/i2c@1/imx708@1a to Unicam device /dev/media4 and ISP device /dev/media1
+[0:06:06.673614052] [1864]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/sRGB (1) 1536x864-SBGGR10_CSI2P/RAW
+[0:06:06.674541642] [1870]  INFO RPI vc4.cpp:620 Sensor: /base/soc/i2c0mux/i2c@1/imx708@1a - Selected sensor format: 1536x864-SBGGR10_1X10/RAW - Selected unicam format: 1536x864-pBAA/RAW
+
+  +===================================================+
+  |  Face Recognition + PLC Switch Control             |
+  |  Raspberry Pi 4 + Pi Camera 3                     |
+  |  PLC Frequencies: 30 Hz / 40 Hz / 50 Hz           |
+  +===================================================+
+  Mode: raspberry_pi
+
+  Opening camera...
+  [CAM] Pi Camera 3 (Picamera2) OK
+  Face Detector loaded
+  [03:41:33] [PLC] Initializing PLCController...
+  [03:41:33] [PLC] Mode: raspberry_pi
+  [03:41:33] [GPIO] Pin 18 setup OK -> PWM 30 Hz ready
+  [03:41:33] [GPIO] Pin 19 setup OK -> PWM 40 Hz ready
+  [03:41:33] [GPIO] Pin 13 setup OK -> PWM 50 Hz ready
+  [03:41:33] [GPIO] PLC Controller พร้อมใช้งาน (Hardware PWM)
+  [03:41:33] [PLC] Person 1 -> 30 Hz -> GPIO 18
+  [03:41:33] [PLC] Person 2 -> 40 Hz -> GPIO 19
+  [03:41:33] [PLC] Person 3 -> 50 Hz -> GPIO 13
+
+  ────────────────────────────────────────
+  Menu:
+    1 = Register 3 faces
+    2 = Start recognition + PLC control
+    3 = Exit
+  ────────────────────────────────────────
+  Choose (1/2/3):   [03:43:12] [PLC] Cleanup: stopping all PWM signals...
+  [03:43:12] [PLC]   Person 1 (30 Hz, GPIO 18) -> STOPPED
+  [03:43:12] [PLC]   Person 2 (40 Hz, GPIO 19) -> STOPPED
+  [03:43:12] [PLC]   Person 3 (50 Hz, GPIO 13) -> STOPPED
+  [03:43:12] [GPIO] GPIO.cleanup() OK - pins released
+  [03:43:12] [PLC] Cleanup completed.
+
+  Program closed.
+Traceback (most recent call last):
+  File "/home/pi/face.pi/face_plc_main.py", line 501, in <module>
+    main()
+    ~~~~^^
+  File "/home/pi/face.pi/face_plc_main.py", line 483, in main
+    choice = input("  Choose (1/2/3): ").strip()
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Exception ignored in: <function PWM.__del__ at 0x7f9e7c6e80>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/RPi/GPIO/__init__.py", line 179, in __del__
+    self.stop()
+  File "/usr/lib/python3/dist-packages/RPi/GPIO/__init__.py", line 202, in stop
+    lgpio.tx_pwm(_chip, self._gpio, 0, 0)
+  File "/usr/lib/python3/dist-packages/lgpio.py", line 1084, in tx_pwm
+    handle&0xffff, gpio, pwm_frequency, pwm_duty_cycle,
+TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'
+Exception ignored in: <function PWM.__del__ at 0x7f9e7c6e80>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/RPi/GPIO/__init__.py", line 179, in __del__
+    self.stop()
+  File "/usr/lib/python3/dist-packages/RPi/GPIO/__init__.py", line 202, in stop
+    lgpio.tx_pwm(_chip, self._gpio, 0, 0)
+  File "/usr/lib/python3/dist-packages/lgpio.py", line 1084, in tx_pwm
+    handle&0xffff, gpio, pwm_frequency, pwm_duty_cycle,
+TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'
+Exception ignored in: <function PWM.__del__ at 0x7f9e7c6e80>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/RPi/GPIO/__init__.py", line 179, in __del__
+    self.stop()
+  File "/usr/lib/python3/dist-packages/RPi/GPIO/__init__.py", line 202, in stop
+    lgpio.tx_pwm(_chip, self._gpio, 0, 0)
+  File "/usr/lib/python3/dist-packages/lgpio.py", line 1084, in tx_pwm
+    handle&0xffff, gpio, pwm_frequency, pwm_duty_cycle,
+TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'
