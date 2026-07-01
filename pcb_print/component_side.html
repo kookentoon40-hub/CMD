@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>PLC Transmitter - Component Side (1:1)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  h1 { font-size: 16px; margin-bottom: 5px; }
+  .info { font-size: 12px; color: #666; margin-bottom: 15px; }
+  .board-wrapper {
+    background: white;
+    padding: 15px;
+    border: 1px solid #ccc;
+    display: inline-block;
+  }
+  /* Board = 90mm x 50mm at 1:1 scale */
+  .board {
+    width: 90mm;
+    height: 50mm;
+    background: #e8e0d0;
+    border: 1.5px solid #8B7355;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Grid dots for perfboard holes - 2.54mm pitch */
+  .board::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle, #b8a88a 0.6mm, transparent 0.6mm);
+    background-size: 2.54mm 2.54mm;
+    background-position: 2mm 2mm;
+    opacity: 0.4;
+  }
+  /* Mounting holes */
+  .mount {
+    position: absolute;
+    width: 3mm;
+    height: 3mm;
+    border-radius: 50%;
+    background: #c0a870;
+    border: 0.5px solid #8B7355;
+  }
+  .mount.tl { top: 1.5mm; left: 1.5mm; }
+  .mount.tr { top: 1.5mm; right: 1.5mm; }
+  .mount.bl { bottom: 1.5mm; left: 1.5mm; }
+  .mount.br { bottom: 1.5mm; right: 1.5mm; }
+
+  /* Components */
+  .comp {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8mm;
+    font-weight: bold;
+    color: #333;
+    border: 0.4mm solid;
+    z-index: 2;
+  }
+  .comp .label {
+    font-size: 1.5mm;
+    position: absolute;
+    bottom: -2.5mm;
+    white-space: nowrap;
+    color: #555;
+    font-weight: normal;
+  }
+  .comp .label.top {
+    bottom: auto;
+    top: -2.5mm;
+  }
+  .comp .label.right {
+    bottom: auto;
+    left: calc(100% + 1mm);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* Electrolytic capacitor - round */
+  .cap-elec {
+    border-radius: 50%;
+    background: radial-gradient(circle, #1a1a4e, #2a2a6e);
+    color: white;
+    border-color: #333;
+  }
+  .cap-elec .plus {
+    position: absolute;
+    top: -0.5mm;
+    right: -0.5mm;
+    font-size: 2.5mm;
+    color: #ff4444;
+    font-weight: bold;
+  }
+
+  /* Ceramic/film capacitor - rectangle */
+  .cap-film {
+    background: #e6d87a;
+    border-color: #b8a030;
+    border-radius: 0.5mm;
+  }
+
+  /* Resistor */
+  .resistor {
+    background: #d4c4a0;
+    border-color: #8B7355;
+    border-radius: 1mm;
+    height: 2.5mm !important;
+  }
+
+  /* IC */
+  .ic {
+    background: #1a1a1a;
+    color: white;
+    border-color: #000;
+    border-radius: 0.3mm;
+  }
+  .ic .notch {
+    position: absolute;
+    top: -0.3mm;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2mm;
+    height: 1mm;
+    border-bottom-left-radius: 1mm;
+    border-bottom-right-radius: 1mm;
+    background: #333;
+  }
+
+  /* MOSFET */
+  .mosfet {
+    background: #1a1a1a;
+    color: white;
+    border-color: #000;
+    border-radius: 0.3mm;
+  }
+  .mosfet .tab {
+    position: absolute;
+    top: -1.5mm;
+    left: 10%;
+    right: 10%;
+    height: 1.5mm;
+    background: #888;
+    border-radius: 0.3mm 0.3mm 0 0;
+  }
+
+  /* Bridge rectifier */
+  .bridge {
+    background: #222;
+    color: white;
+    border-color: #000;
+    border-radius: 0.5mm;
+  }
+
+  /* Diode/LED */
+  .led {
+    background: #ff3333;
+    border-color: #cc0000;
+    border-radius: 50%;
+    color: white;
+  }
+
+  /* Coil */
+  .coil {
+    background: transparent;
+    border: 0.5mm solid #666;
+    border-radius: 50%;
+    color: #333;
+  }
+
+  /* Connector */
+  .connector {
+    background: #0066cc;
+    border-color: #004499;
+    color: white;
+    border-radius: 0.3mm;
+  }
+
+  /* Zener */
+  .zener {
+    background: #ff9900;
+    border-color: #cc7700;
+    border-radius: 0.5mm;
+    color: white;
+  }
+
+  /* Polarity marks */
+  .pol-mark {
+    position: absolute;
+    font-size: 2mm;
+    color: red;
+    font-weight: bold;
+    z-index: 3;
+  }
+
+  /* Pin labels */
+  .pin-label {
+    position: absolute;
+    font-size: 1.3mm;
+    color: #999;
+    z-index: 3;
+  }
+
+  /* Title bar */
+  .title-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4mm;
+    background: rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    padding-left: 2mm;
+    font-size: 2mm;
+    font-weight: bold;
+    color: #666;
+    border-top: 0.3mm solid #ccc;
+    z-index: 1;
+  }
+
+  .scale-note {
+    font-size: 11px;
+    color: #999;
+    margin-top: 10px;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .board-wrapper { border: none; padding: 5mm; }
+    .info, .scale-note { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🔧 PLC Transmitter — Component Side (ด้านวางอุปกรณ์)</h1>
+<div class="info">ขนาดจริง 1:1 = 90mm × 50mm | พิมพ์ที่ Scale 100% (ห้ามย่อ/ขยาย)</div>
+
+<div class="board-wrapper">
+<div class="board">
+  <!-- Mounting holes -->
+  <div class="mount tl"></div>
+  <div class="mount tr"></div>
+  <div class="mount bl"></div>
+  <div class="mount br"></div>
+
+  <!-- === ROW 1: Power Input Section (Top Right) === -->
+
+  <!-- 220V AC Connector -->
+  <div class="comp connector" style="right:2mm; top:3mm; width:8mm; height:5mm;">
+    220V
+    <div class="label top">AC Input</div>
+  </div>
+
+  <!-- 330R 2W Resistor -->
+  <div class="comp resistor" style="left:42mm; top:4mm; width:14mm;">
+    330R 2W
+  </div>
+
+  <!-- 1M Resistor -->
+  <div class="comp resistor" style="left:42mm; top:10mm; width:10mm;">
+    1M
+  </div>
+
+  <!-- === ROW 2: Rectifier & Filter === -->
+
+  <!-- C2: 820nF capacitor -->
+  <div class="comp cap-film" style="left:42mm; top:16mm; width:16mm; height:5mm;">
+    820nF
+  </div>
+
+  <!-- 400V Electrolytic -->
+  <div class="comp cap-film" style="left:62mm; top:14mm; width:10mm; height:8mm;">
+    400V
+    <div class="label right">C3</div>
+  </div>
+
+  <!-- DB107 Bridge Rectifier -->
+  <div class="comp bridge" style="left:22mm; top:5mm; width:8mm; height:8mm;">
+    DB107
+    <div class="label">Bridge</div>
+  </div>
+
+  <!-- 6.8V Zener -->
+  <div class="comp zener" style="left:14mm; top:5mm; width:3mm; height:6mm;">
+    6.8V
+    <div class="label">Zener</div>
+  </div>
+
+  <!-- C1: 220uF Electrolytic -->
+  <div class="comp cap-elec" style="left:5mm; top:4mm; width:8mm; height:8mm;">
+    220uF
+    <div class="plus">+</div>
+    <div class="label">C1</div>
+  </div>
+
+  <!-- === ROW 3: Control Section === -->
+
+  <!-- 1K Resistor -->
+  <div class="comp resistor" style="left:5mm; top:16mm; width:7mm;">
+    1K
+    <div class="label">R1</div>
+  </div>
+
+  <!-- 1K Resistor (2nd) -->
+  <div class="comp resistor" style="left:22mm; top:16mm; width:5mm;">
+    1K
+    <div class="label">R2</div>
+  </div>
+
+  <!-- 220 Resistor -->
+  <div class="comp resistor" style="left:5mm; top:21mm; width:7mm;">
+    220
+    <div class="label">R3</div>
+  </div>
+
+  <!-- LED1 -->
+  <div class="comp led" style="left:24mm; top:22mm; width:4mm; height:4mm;">
+    LED
+    <div class="label">LED1</div>
+  </div>
+
+  <!-- === ROW 4: 555 Timer & Oscillator === -->
+
+  <!-- NE555 IC -->
+  <div class="comp ic" style="left:5mm; top:28mm; width:10mm; height:7mm;">
+    555
+    <div class="notch"></div>
+    <div class="label">NE555</div>
+  </div>
+
+  <!-- 1.5nF Capacitor -->
+  <div class="comp cap-film" style="left:18mm; top:29mm; width:5mm; height:5mm;">
+    1.5nF
+    <div class="label">C4</div>
+  </div>
+
+  <!-- 220K Resistor (vertical) -->
+  <div class="comp resistor" style="left:25mm; top:30mm; width:8mm;">
+    220K
+    <div class="label">R4</div>
+  </div>
+
+  <!-- === ROW 5: Power Stage === -->
+
+  <!-- IRFZ44 MOSFET -->
+  <div class="comp mosfet" style="left:35mm; top:28mm; width:7mm; height:8mm;">
+    <div class="tab"></div>
+    IRF<br>Z44
+    <div class="label">MOSFET</div>
+  </div>
+  <div class="pin-label" style="left:34mm; top:37mm;">G D S</div>
+
+  <!-- 47nF 400V Cap -->
+  <div class="comp cap-film" style="left:45mm; top:29mm; width:7mm; height:7mm;">
+    47nF<br>400V
+    <div class="label">C5</div>
+  </div>
+
+  <!-- === ROW 5: Coil & Output === -->
+
+  <!-- COIL 100uH -->
+  <div class="comp coil" style="left:55mm; top:27mm; width:10mm; height:10mm;">
+    COIL<br>100uH
+  </div>
+
+  <!-- 1.8nF 400V -->
+  <div class="comp cap-film" style="left:57mm; top:39mm; width:6mm; height:5mm;">
+    1.8nF<br>400V
+    <div class="label">C6</div>
+  </div>
+
+  <!-- 47nF 400V Output Cap -->
+  <div class="comp cap-film" style="left:72mm; top:28mm; width:7mm; height:9mm;">
+    47nF<br>400V
+    <div class="label">C7</div>
+  </div>
+
+  <!-- Power Line Communication label -->
+  <div style="position:absolute; left:55mm; top:21mm; font-size:1.8mm; color:#666; font-weight:bold; z-index:2;">
+    Power Line<br>Communication
+  </div>
+
+  <!-- Title bar -->
+  <div class="title-bar">Transmitter — Component Side ▲</div>
+</div>
+</div>
+
+<div class="scale-note">
+  ⚠️ เวลาพิมพ์ ตั้งค่า Scale = 100% (Actual Size) ห้ามเลือก "Fit to Page"<br>
+  ขนาดบอร์ด: 90mm × 50mm | Pitch: 2.54mm
+</div>
+
+</body>
+</html>

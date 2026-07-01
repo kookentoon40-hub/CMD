@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>PLC Transmitter PCB - พร้อมปริ้น 1:1</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background:#f5f5f5; padding:20px; text-align:center; }
+  h1 { font-size:20px; margin-bottom:4px; color:#333; }
+  h2 { font-size:16px; margin:15px 0 5px; color:#555; }
+  .info { font-size:12px; color:#888; margin-bottom:12px; }
+
+  .print-sheet {
+    display:inline-block; background:white; padding:15px;
+    border:1px solid #ddd; margin:10px auto; border-radius:4px;
+  }
+
+  .board-img {
+    width: 90mm;
+    height: 50mm;
+    object-fit: contain;
+    border: 1px solid #aaa;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .ruler-h {
+    width: 90mm; height:6mm; margin:0 auto;
+    background: repeating-linear-gradient(90deg, #333 0px, #333 1px, transparent 1px, transparent 2.54mm);
+    position:relative;
+  }
+  .ruler-h::after {
+    content:'← 90mm (9cm) →';
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    font-size:8px; color:#333; background:rgba(255,255,255,0.8); padding:0 4px;
+  }
+
+  .ruler-v {
+    width:6mm; height:50mm; display:inline-block; vertical-align:top;
+    background: repeating-linear-gradient(0deg, #333 0px, #333 1px, transparent 1px, transparent 2.54mm);
+    position:relative; margin-right:3px;
+  }
+  .ruler-v::after {
+    content:'50mm'; position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%) rotate(-90deg);
+    font-size:7px; color:#333; background:rgba(255,255,255,0.8); padding:0 3px;
+    white-space:nowrap;
+  }
+
+  .board-row { display:flex; justify-content:center; align-items:stretch; }
+
+  .warn {
+    background:#fff3cd; border:1px solid #ffc107; padding:8px 12px;
+    border-radius:4px; font-size:12px; color:#856404; margin:10px auto;
+    max-width:400px; text-align:left;
+  }
+  .warn b { color:#d63384; }
+
+  .instructions {
+    background:#e8f5e9; border:1px solid #4caf50; padding:10px 14px;
+    border-radius:4px; font-size:11px; color:#2e7d32; margin:10px auto;
+    max-width:450px; text-align:left; line-height:1.6;
+  }
+
+  .page-break { page-break-after: always; }
+
+  @media print {
+    body { background:white; padding:0; }
+    .no-print { display:none; }
+    .print-sheet { border:none; box-shadow:none; padding:5mm; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🖨️ PLC Transmitter — PCB Layout พร้อมปริ้น</h1>
+<div class="info">ขนาดบอร์ดไข่ปลา: 90mm × 50mm | Pitch: 2.54mm</div>
+
+<div class="warn no-print">
+  ⚠️ <b>คำแนะนำสำคัญสำหรับร้านปริ้น:</b><br>
+  • ตั้ง Scale = <b>100%</b> (Actual Size)<br>
+  • ห้ามเลือก "Fit to Page" หรือ "Shrink to Fit"<br>
+  • ใช้กระดาษโฟโต้ (Glossy Photo Paper) 200gsm+<br>
+  • ตั้งค่า DPI อย่างน้อย 300
+</div>
+
+<!-- ====== PAGE 1: Component Side ====== -->
+<h2>📌 ด้านที่ 1: Component Side (ด้านวางอุปกรณ์)</h2>
+
+<div class="print-sheet">
+  <div class="ruler-h"></div>
+  <div class="board-row">
+    <div class="ruler-v"></div>
+    <img src="component_layout.png" class="board-img" alt="Component Side Layout">
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ====== PAGE 2: Trace/Solder Side ====== -->
+<h2>📌 ด้านที่ 2: Trace Side (ด้านลายทองแดง/บัดกรี)</h2>
+
+<div class="print-sheet">
+  <div class="ruler-h"></div>
+  <div class="board-row">
+    <div class="ruler-v"></div>
+    <img src="trace_layout.png" class="board-img" alt="Trace Side Layout">
+  </div>
+</div>
+
+<!-- Instructions -->
+<div class="instructions no-print">
+  <b>📋 วิธีใช้งาน:</b><br>
+  1. พิมพ์ไฟล์นี้ลงกระดาษโฟโต้ที่ Scale 100%<br>
+  2. ตัดตามขอบบอร์ด (90mm × 50mm)<br>
+  3. <b>ด้าน Component:</b> วางทาบบนบอร์ดไข่ปลาด้านหน้า เพื่อดูตำแหน่งวางอุปกรณ์<br>
+  4. <b>ด้าน Trace:</b> พลิกกลับวางด้านหลังบอร์ด เพื่อดูเส้นทางบัดกรี<br>
+  5. ใช้ปากกาเคมีทำเครื่องหมายบนบอร์ดจริง แล้วบัดกรีตามแนว<br><br>
+  <b>📐 รายการอุปกรณ์:</b><br>
+  • 220uF (Electrolytic Cap) • 6.8V (Zener Diode) • DB107 (Bridge Rectifier)<br>
+  • 330R 2W, 1M, 1K×2, 220, 220K (Resistors) • 820nF, 47nF 400V×2, 1.5nF, 1.8nF 400V (Caps)<br>
+  • 400V (Electrolytic) • NE555 (Timer IC) • IRFZ44 (MOSFET) • LED1 • COIL 100uH
+</div>
+
+</body>
+</html>
